@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Кабинет работодателя hrhub.by: вход, подтверждение организации по УНП и публикация вакансий по точной должности ОКРБ 014-2017.">
 <title>Кабинет работодателя — hrhub.by</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кабинет работодателя — hrhub.by">
+<meta property="og:description" content="Кабинет работодателя hrhub.by: вход, подтверждение организации по УНП и публикация вакансий по точной должности ОКРБ 014-2017.">
+<meta property="og:site_name" content="hrhub.by">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230e7a5f'/%3E%3Ccircle cx='14' cy='15' r='3.4' fill='white'/%3E%3Ccircle cx='27' cy='13' r='2.8' fill='white'/%3E%3Ccircle cx='21' cy='27' r='3.4' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
@@ -59,6 +65,8 @@ h1,h2,h3,p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== 3. Шапка ===== */
@@ -255,6 +263,7 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержимому</a>
 
 <!-- ===== ШАПКА ===== -->
 <header class="site-header" id="top">
@@ -312,7 +321,7 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="page-head" aria-labelledby="emp-title">
   <div class="wrap">
