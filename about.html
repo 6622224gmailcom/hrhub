@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <title>О проекте, правила и условия — hrhub.by</title>
 <meta name="description" content="hrhub.by — кадровая экосистема Беларуси: как устроены два сценария работы, Тест-драйв специалиста, правила размещения, подтверждение организации по УНП и защита персональных данных.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="О проекте, правила и условия — hrhub.by">
+<meta property="og:description" content="hrhub.by — кадровая экосистема Беларуси: как устроены два сценария работы, Тест-драйв специалиста, правила размещения, подтверждение организации по УНП и защита персональных данных.">
+<meta property="og:site_name" content="hrhub.by">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230e7a5f'/%3E%3Ccircle cx='14' cy='15' r='3.4' fill='white'/%3E%3Ccircle cx='27' cy='13' r='2.8' fill='white'/%3E%3Ccircle cx='21' cy='27' r='3.4' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
@@ -59,6 +65,8 @@ h1,h2,h3,p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== 3. Шапка ===== */
@@ -168,6 +176,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержимому</a>
 
 <!-- ===== ШАПКА ===== -->
 <header class="site-header" id="top">
@@ -225,7 +234,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="page-head" aria-labelledby="about-title">
   <div class="wrap">
@@ -329,6 +338,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <p>Закрытые контакты из резюме предназначены организациям, прошедшим вход и подтверждение УНП.</p>
       <h3>Ваши права и оператор</h3>
       <p>Вы можете запросить доступ к своим данным, их исправление или удаление. Реквизиты оператора персональных данных и адрес для обращений будут указаны здесь перед запуском сервиса.</p>
+      <p>Резюме размещается только с вашего согласия. В прототипе его можно удалить самостоятельно: раздел «Мои резюме» на вкладке «Разместить резюме» в каталоге.</p>
       <p>В текущем прототипе данные кабинетов, вакансий и резюме хранятся только в вашем браузере.</p>
     </section>
 
