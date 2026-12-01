@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Каталог вакансий и резюме hrhub.by: поиск по точной должности ОКРБ 014-2017, удалённая работа по всей Беларуси, пробный период Тест-драйв 1 месяц.">
 <title>Каталог вакансий и резюме — hrhub.by</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Каталог вакансий и резюме — hrhub.by">
+<meta property="og:description" content="Каталог вакансий и резюме hrhub.by: поиск по точной должности ОКРБ 014-2017, удалённая работа по всей Беларуси, пробный период Тест-драйв 1 месяц.">
+<meta property="og:site_name" content="hrhub.by">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230e7a5f'/%3E%3Ccircle cx='14' cy='15' r='3.4' fill='white'/%3E%3Ccircle cx='27' cy='13' r='2.8' fill='white'/%3E%3Ccircle cx='21' cy='27' r='3.4' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
@@ -59,6 +65,8 @@ h1,h2,h3,p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== 3. Шапка ===== */
@@ -214,6 +222,13 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
 .modal-box .sub{margin:6px 0 20px;color:var(--muted);font-size:.95rem}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .done-title{font-size:1.15rem;font-weight:600}
+.my-list{display:grid;gap:10px}
+.my-item{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.my-title{font-weight:600}
+.my-code{margin-left:8px;color:var(--muted);font-size:.85rem;font-weight:500}
+.my-meta{margin-top:4px;color:var(--muted);font-size:.9rem}
+.my-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.my-empty{padding:8px 2px;color:var(--muted)}
 .badge{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:600;vertical-align:middle}
 .badge.ok{background:var(--accent-soft);color:var(--accent-hover)}
 .badge.wait{background:var(--line);color:var(--muted)}
@@ -264,6 +279,7 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержимому</a>
 
 <!-- ===== ШАПКА ===== -->
 <header class="site-header" id="top">
@@ -321,7 +337,7 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="page-head" aria-labelledby="cat-title">
   <div class="wrap">
@@ -476,10 +492,18 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
           <p class="field-error" id="rContactError" hidden></p>
         </div>
 
-        <button class="btn btn-primary" type="submit">Отправить резюме</button>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="rConsent"><span>Согласен(на) на размещение резюме и показ контакта организациям с подтверждённым УНП. Подробнее — в разделе <a href="about.html#privacy" style="color:var(--accent);font-weight:600">«Персональные данные»</a></span></label>
+        <p class="field-error" id="rConsentError" hidden></p>
+        <button class="btn btn-primary" type="submit" style="margin-top:14px">Отправить резюме</button>
         <p class="submit-note">Без облачного хранения персональных данных: проверка документов для ПУ-2/ФСЗН проводится только при финальном оформлении с мгновенным удалением файлов.</p>
         <p class="status-ok" id="rStatus" role="status"></p>
       </form>
+
+      <section class="panel form-narrow" aria-labelledby="myres-title" style="margin-top:24px">
+        <h2 class="panel-title" id="myres-title">Мои резюме <span id="myResCount"></span></h2>
+        <ul class="my-list" id="myResList"></ul>
+        <p class="note">Резюме хранятся только в этом браузере. Удалённое резюме сразу исчезает из витрины.</p>
+      </section>
     </div>
 
     <div id="panel-profiles" role="tabpanel" aria-labelledby="tab-profiles" hidden>
@@ -1062,11 +1086,13 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
       if (about.length < 20) bad.push($('#rAbout'));
       setMsg('#rContactError', cErr);
       if (cErr) bad.push($('#rContact'));
+      setMsg('#rConsentError', $('#rConsent').checked ? '' : 'Нужно согласие на размещение резюме и показ контакта организациям.');
+      if (!$('#rConsent').checked) bad.push($('#rConsent'));
       if (bad.length) { bad[0].focus(); return; }
       const saved = pushRec('hrhub.resumes', {
         job: { code: job.data.code, title: job.data.title }, extras: extras.slice(), format: f,
         city: f === 'remote' ? 'Вся Беларусь' : (city ? city.text : 'Не указан'), testDrive: $('#rTestDrive').checked,
-        about, contact: $('#rContact').value.trim(), created: new Date().toISOString()
+        about, contact: $('#rContact').value.trim(), consentAt: new Date().toISOString(), created: new Date().toISOString()
       });
       resume.reset();
       rJob.reset(false);
@@ -1074,6 +1100,8 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
       extras.length = 0;
       renderExtras();
       syncR();
+      renderMyResumes();
+      renderProfiles();
       $('#rStatus').textContent = 'Резюме сохранено. Прототип: данные хранятся только в этом браузере и никуда не передаются.' +
         (saved ? '' : ' Хранилище браузера недоступно: данные сохранятся только до перезагрузки страницы.');
     });
@@ -1122,6 +1150,23 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
     $('#pTestDrive').addEventListener('change', renderProfiles);
     window.addEventListener('storage', () => { render(); renderProfiles(); });
 
+    /* Мои резюме: просмотр и удаление (право на удаление данных) */
+    const renderMyResumes = () => {
+      const a = readJson('hrhub.resumes', []), arr = Array.isArray(a) ? a : [];
+      $('#myResCount').textContent = arr.length ? '(' + arr.length + ')' : '';
+      $('#myResList').innerHTML = arr.length ? arr.map(r => '<li class="my-item"><div><p class="my-title">' + esc(r.job.title) + '<span class="my-code">' + esc(r.job.code) + '</span></p>' +
+        '<p class="my-meta">' + esc(FORMATS[r.format]) + ', ' + esc(r.format === 'remote' ? 'Вся Беларусь' : r.city) + (r.testDrive ? '. Готов к Тест-драйву' : '') + '.</p></div>' +
+        '<button class="link-btn" type="button" data-delres="' + esc(r.created) + '">Удалить</button></li>').join('') : '<li class="my-empty">Резюме пока нет.</li>';
+    };
+    $('#myResList').addEventListener('click', e => {
+      const b = e.target.closest('[data-delres]');
+      if (!b) return;
+      const a = readJson('hrhub.resumes', []), keep = (Array.isArray(a) ? a : []).filter(r => r.created !== b.dataset.delres);
+      try { window.localStorage.setItem('hrhub.resumes', JSON.stringify(keep)); } catch (err) {}
+      renderMyResumes();
+      renderProfiles();
+    });
+
     /* Пустой результат -> резюме с подставленной должностью */
     $('#toResume').addEventListener('click', () => {
       const job = fJob.get();
@@ -1136,6 +1181,7 @@ textarea.inp{min-height:130px;resize:vertical;font-weight:400}
 
     render();
     renderProfiles();
+    renderMyResumes();
     showTab(tabFromHash(), true);
   };
   let booted = false;
