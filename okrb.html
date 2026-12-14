@@ -164,6 +164,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .feedback-card li{margin-top:8px;padding-left:4px}
 .feedback-card li::marker{color:var(--accent)}
 .feedback-soon{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.more-wrap{display:flex;justify-content:center;margin-top:20px}
+.btn-line{background:none;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--accent)}
 .empty{margin-top:16px;padding:28px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}
 @media (max-width:860px){
   .ref-table,.ref-table tbody,.ref-table tr,.ref-table td,.ref-table th{display:block}
@@ -295,6 +298,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <div class="more-wrap"><button class="btn btn-line" id="moreBtn" type="button" hidden>Показать ещё</button></div>
     <p class="empty" id="empty" hidden>Ничего не найдено. Попробуйте другие фрагменты слов или введите только код.</p>
     <noscript><p class="empty">Для работы справочника нужен включённый JavaScript.</p></noscript>
   </div>
@@ -430,7 +434,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   const initRef = () => {
     const DATA = Array.isArray(window.OKRB_DATA) ? window.OKRB_DATA : [];
     const input = $('#q'), rowsEl = $('#rows'), countEl = $('#count');
-    const emptyEl = $('#empty'), resetBtn = $('#qReset'), hintEl = $('#qHint');
+    const emptyEl = $('#empty'), resetBtn = $('#qReset'), hintEl = $('#qHint'), moreBtn = $('#moreBtn');
     if (!DATA.length) {
       countEl.textContent = 'Не удалось загрузить справочник. Проверьте, что файл okrb-data.js лежит рядом с этой страницей.';
       input.disabled = true;
@@ -438,13 +442,16 @@ ul,ol{margin:0;padding:0;list-style:none}
       return;
     }
     const MIN_FRAG = 2;
+    const PAGE = 100;
+    let shown = PAGE, lastList = [];
+    const collator = new Intl.Collator('ru');
     const HINT = 'Ищите по названию, коду, выпуску или пояснению: фрагменты слов в любом порядке, например «рекл менед».';
     const norm = s => String(s).toLowerCase().replace(/ё/g, 'е');
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const tokens = q => norm(q).split(/[\s,;.\/\-–—]+/).filter(Boolean);
     const letterOf = t => { const c = t.trim().charAt(0).toUpperCase(); return c === 'Ё' ? 'Е' : c; };
     const items = DATA.map(x => ({ x, letter: letterOf(x.title), prim: norm([x.title, x.code, x.issue].join(' ')), note: norm(x.note || '') }))
-      .sort((a, b) => a.x.title.localeCompare(b.x.title, 'ru') || a.x.code.localeCompare(b.x.code));
+      .sort((a, b) => collator.compare(a.x.title, b.x.title) || (a.x.code < b.x.code ? -1 : 1));
 
     const highlight = (title, toks) => {
       const n = norm(title), found = [];
@@ -479,11 +486,15 @@ ul,ol{margin:0;padding:0;list-style:none}
         : skipped.length ? 'Фрагменты короче 2 символов не учитываются: ' + skipped.join(', ') + '.' : HINT;
       const hit = it => ({ prim: toks.every(t => it.prim.includes(t)), note: toks.every(t => it.note.includes(t)) });
       const list = active ? items.filter(it => { const h = hit(it); return h.prim || h.note; }) : items;
-      countEl.textContent = (active ? 'Найдено позиций: ' + list.length + ' из ' + items.length : 'Всего позиций: ' + items.length);
+      lastList = list;
+      const part = list.slice(0, shown);
+      countEl.textContent = (active ? 'Найдено позиций: ' + list.length + ' из ' + items.length : 'Всего позиций: ' + items.length) + (list.length > shown ? '. Показано: ' + shown : '');
+      moreBtn.hidden = list.length <= shown;
+      moreBtn.textContent = 'Показать ещё ' + Math.min(PAGE, list.length - shown) + ' из ' + (list.length - shown);
       emptyEl.hidden = !!list.length;
       $('.table-wrap').hidden = !list.length;
       let html = '', cur = '';
-      list.forEach(it => {
+      part.forEach(it => {
         const x = it.x, note = x.note || '', h = active ? hit(it) : {}, openNote = !!(h.note && !h.prim);
         if (it.letter !== cur) {
           cur = it.letter;
@@ -504,8 +515,9 @@ ul,ol{margin:0;padding:0;list-style:none}
       markTruncated();
     };
 
-    input.addEventListener('input', render);
-    resetBtn.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+    input.addEventListener('input', () => { shown = PAGE; render(); });
+    resetBtn.addEventListener('click', () => { input.value = ''; shown = PAGE; render(); input.focus(); });
+    moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
     rowsEl.addEventListener('click', e => {
       const b = e.target.closest('.more');
       if (!b) return;
@@ -520,7 +532,12 @@ ul,ol{margin:0;padding:0;list-style:none}
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (id.indexOf('code-') !== 0) return;
       let el = document.getElementById(id);
-      if (!el && input.value) { input.value = ''; render(); el = document.getElementById(id); }
+      if (!el) {
+        input.value = ''; shown = PAGE; render();
+        const k = lastList.findIndex(it => 'code-' + it.x.code === id);
+        if (k >= shown) { shown = k + 1; render(); }
+        el = document.getElementById(id);
+      }
       if (!el) return;
       $$('.rec.is-target').forEach(r => r.classList.remove('is-target'));
       el.classList.add('is-target');
@@ -533,7 +550,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'ОКРБ 014-2017 «Занятия»: профессии и должности',
-      hasDefinedTerm: items.map(it => ({ '@type': 'DefinedTerm', name: it.x.title, termCode: it.x.code, description: it.x.note || it.x.issue }))
+      hasDefinedTerm: items.filter(it => it.x.note).map(it => ({ '@type': 'DefinedTerm', name: it.x.title, termCode: it.x.code, description: it.x.note || it.x.issue }))
     });
     document.head.appendChild(ld);
 
