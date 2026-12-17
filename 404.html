@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Страница не найдена — hrhub.by</title>
+<meta name="description" content="Такой страницы на hrhub.by нет. Перейдите на главную, в каталог вакансий или в справочник профессий.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230e7a5f'/%3E%3Ccircle cx='14' cy='15' r='3.4' fill='white'/%3E%3Ccircle cx='27' cy='13' r='2.8' fill='white'/%3E%3Ccircle cx='21' cy='27' r='3.4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
+<style>
+/* ===== 1. Токены (светлая / тёмная тема) ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f6f8f5; --surface:#ffffff; --ink:#14201b; --muted:#5a6b63; --line:#dfe6e1;
+  --accent:#0e7a5f; --accent-hover:#0a634d; --accent-soft:#e4f3ec; --on-accent:#ffffff;
+  --strong-bg:#0b4f3e; --strong-ink:#eaf6f0; --strong-btn-bg:#ffffff; --strong-btn-ink:#0b4f3e;
+  --foot-bg:#0a2e24; --foot-ink:#eaf6f0; --foot-muted:rgba(234,246,240,.7); --foot-line:rgba(234,246,240,.16);
+  --header-bg:rgba(246,248,245,.9);
+  --shadow:0 12px 32px -14px rgba(20,32,27,.2);
+  --shadow-lg:0 30px 70px -28px rgba(11,79,62,.38);
+  --header-h:72px;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1411; --surface:#151f1a; --ink:#e8f0ea; --muted:#9db0a5; --line:#26352d;
+    --accent:#3dc79a; --accent-hover:#63dbb4; --accent-soft:#16312a; --on-accent:#062a1f;
+    --strong-bg:#1a4538; --strong-ink:#e8f6ef; --strong-btn-bg:#e8f6ef; --strong-btn-ink:#0f2f25;
+    --foot-bg:#080e0b; --foot-ink:#e8f0ea; --foot-muted:rgba(232,240,234,.66); --foot-line:rgba(232,240,234,.14);
+    --header-bg:rgba(13,20,17,.88);
+    --shadow:0 12px 32px -14px rgba(0,0,0,.6);
+    --shadow-lg:0 30px 70px -28px rgba(0,0,0,.75);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1411; --surface:#151f1a; --ink:#e8f0ea; --muted:#9db0a5; --line:#26352d;
+  --accent:#3dc79a; --accent-hover:#63dbb4; --accent-soft:#16312a; --on-accent:#062a1f;
+  --strong-bg:#1a4538; --strong-ink:#e8f6ef; --strong-btn-bg:#e8f6ef; --strong-btn-ink:#0f2f25;
+  --foot-bg:#080e0b; --foot-ink:#e8f0ea; --foot-muted:rgba(232,240,234,.66); --foot-line:rgba(232,240,234,.14);
+  --header-bg:rgba(13,20,17,.88);
+  --shadow:0 12px 32px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 30px 70px -28px rgba(0,0,0,.75);
+}
+
+/* ===== 2. База ===== */
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--header-h) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--header-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:10}
+[hidden]{display:none!important}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 3. Шапка ===== */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:24px;min-height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-mark .bg{fill:var(--accent)}
+.brand-mark .dot{fill:var(--on-accent)}
+.brand-mark .link{stroke:var(--on-accent);stroke-width:1.6;stroke-linecap:round;opacity:.6;fill:none}
+.brand-name{display:block;font-weight:700;font-size:1.28rem;letter-spacing:-.025em;line-height:1.1}
+.brand-name b{color:var(--accent);font-weight:700}
+.brand-slogan{display:block;margin-top:2px;font-size:.74rem;line-height:1.2;color:var(--muted);white-space:nowrap}
+.nav-wrap{display:contents}
+.nav{display:flex;flex:none;gap:4px;margin-inline:auto}
+.nav-item{position:relative}
+.nav-link{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.97rem;font-weight:500;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .15s}
+.nav-link:hover,.nav-item.open>.nav-link{background:var(--accent-soft)}
+.chev{width:14px;height:14px;flex:none;transition:transform .2s}
+.nav-item.open .chev{transform:rotate(180deg)}
+.dropdown{position:absolute;top:calc(100% + 8px);left:50%;min-width:284px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .16s,transform .16s,visibility .16s}
+.nav-item.open>.dropdown{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dropdown a{display:block;padding:11px 14px;border-radius:10px;font-size:.95rem;text-decoration:none}
+.dropdown a:hover{background:var(--accent-soft);color:var(--accent-hover)}
+.region{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--accent-soft);flex:none}
+.region-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:.86rem;font-weight:500;white-space:nowrap}
+.region-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.region-btn:disabled{cursor:not-allowed;opacity:.8}
+.soon{padding:1px 8px;border-radius:999px;background:var(--line);font-size:.72rem;font-weight:600;color:var(--muted)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .15s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1040px){
+  .burger{display:inline-flex}
+  .nav-wrap{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;padding:12px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - var(--header-h) - env(safe-area-inset-top,0px));max-height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px));overflow-y:auto}
+  .nav-wrap.open{display:flex}
+  .nav-wrap nav{width:100%}
+  .nav{flex-direction:column;gap:2px;margin:0}
+  .nav-link{width:100%;justify-content:space-between;padding:13px 12px}
+  .dropdown{position:static;display:none;min-width:0;padding:0 0 6px 12px;border:0;box-shadow:none;background:none;opacity:1;visibility:visible;transform:none}
+  .nav-item.open>.dropdown{display:block;transform:none}
+}
+@media (max-width:400px){.brand-slogan{display:none}}
+
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;min-height:52px;padding:0 28px;border:1.5px solid var(--accent);border-radius:14px;font-weight:600;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+/* ===== 404 ===== */
+.nf{padding:clamp(56px,9vw,120px) 0 clamp(64px,9vw,120px);text-align:center}
+.nf-code{font-size:clamp(4rem,14vw,8rem);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.nf h1{margin-top:12px;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.025em}
+.nf p{max-width:52ch;margin:14px auto 0;color:var(--muted)}
+.nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn-line{background:none;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--accent)}
+
+/* ===== 7. Подвал ===== */
+.site-footer{padding-top:clamp(44px,6vw,72px);background:var(--foot-bg);color:var(--foot-ink)}
+.site-footer :focus-visible{outline-color:var(--foot-ink)}
+.site-footer .brand-mark .bg{fill:var(--foot-ink)}
+.site-footer .brand-mark .dot{fill:var(--foot-bg)}
+.site-footer .brand-mark .link{stroke:var(--foot-bg)}
+.site-footer .brand-name b{color:#6fe0b9}
+.site-footer .brand-slogan{color:var(--foot-muted)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-about p{max-width:36ch;margin-top:16px;color:var(--foot-muted);font-size:.95rem}
+.site-footer h2{margin-bottom:16px;font-size:.95rem;font-weight:600}
+.foot-list{display:grid;gap:10px;font-size:.95rem;color:var(--foot-muted)}
+.foot-list a{text-decoration:none;transition:color .15s}
+.foot-list a:hover{color:var(--foot-ink);text-decoration:underline;text-underline-offset:4px}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;margin-top:clamp(36px,5vw,56px);padding:22px 0;border-top:1px solid var(--foot-line);color:var(--foot-muted);font-size:.85rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-about{grid-column:1/-1}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<!-- ===== ШАПКА ===== -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="hrhub.by — на главную">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect class="bg" width="40" height="40" rx="11"/>
+        <path class="link" d="M14 15l13-2M14 15l7 12M27 13l-6 14"/>
+        <circle class="dot" cx="14" cy="15" r="3.4"/>
+        <circle class="dot" cx="27" cy="13" r="2.8"/>
+        <circle class="dot" cx="21" cy="27" r="3.4"/>
+      </svg>
+      <span>
+        <span class="brand-name">hrhub<b>.by</b></span>
+        <span class="brand-slogan">Кадровая экосистема Беларуси</span>
+      </span>
+    </a>
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+
+    <div class="nav-wrap" id="siteNav">
+      <nav aria-label="Основное меню">
+        <ul class="nav">
+          <li class="nav-item has-menu">
+            <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-seekers">Соискателям
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="dropdown" id="menu-seekers">
+              <li><a href="catalog.html">Поиск вакансий</a></li>
+              <li><a href="catalog.html#resume">Разместить резюме</a></li>
+              <li><a href="index.html#test-drive">Как устроен «Тест-драйв»</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-menu">
+            <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-employers">Работодателям
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="dropdown" id="menu-employers">
+              <li><a href="catalog.html#profiles">Найти сотрудника</a></li>
+              <li><a href="employer.html#post-vacancy">Разместить вакансию бесплатно</a></li>
+              <li><a href="employer.html#turnkey">Подбор «под ключ»</a></li>
+              <li><a href="employer.html#test-drive">Тест-драйв специалиста</a></li>
+              <li><a href="employer.html#paid-options">Платные опции</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="about.html">О проекте</a></li>
+        </ul>
+      </nav>
+
+      <div class="region" role="group" aria-label="Регион работы">
+        <button class="region-btn" type="button" aria-pressed="true">🇧🇾 Работа в РБ</button>
+        <button class="region-btn" type="button" aria-pressed="false" disabled title="Внешние рынки появятся позже">🌍 За пределами РБ <span class="soon">скоро</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="nf">
+    <div class="wrap">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>Страница не найдена</h1>
+      <p>Возможно, ссылка устарела или в адресе опечатка. Выберите нужный раздел.</p>
+      <div class="nf-links">
+        <a class="btn btn-primary" href="index.html">На главную</a>
+        <a class="btn btn-line" href="catalog.html">Каталог вакансий</a>
+        <a class="btn btn-line" href="okrb.html">Справочник профессий</a>
+        <a class="btn btn-line" href="employer.html">Кабинет работодателя</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="index.html" aria-label="hrhub.by — на главную">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect class="bg" width="40" height="40" rx="11"/>
+            <path class="link" d="M14 15l13-2M14 15l7 12M27 13l-6 14"/>
+            <circle class="dot" cx="14" cy="15" r="3.4"/>
+            <circle class="dot" cx="27" cy="13" r="2.8"/>
+            <circle class="dot" cx="21" cy="27" r="3.4"/>
+          </svg>
+          <span>
+            <span class="brand-name">hrhub<b>.by</b></span>
+            <span class="brand-slogan">Кадровая экосистема Беларуси</span>
+          </span>
+        </a>
+        <p>Вакансии, резюме и подбор персонала по всей Беларуси — с акцентом на удалённый и гибридный форматы.</p>
+      </div>
+
+      <nav aria-label="Разделы сайта">
+        <h2>Разделы</h2>
+        <ul class="foot-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="employer.html">Работодателям / HR-сопровождение</a></li>
+          <li><a href="about.html">О проекте и правила</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2>Контакты</h2>
+        <ul class="foot-list">
+          <li>Республика Беларусь</li>
+          <!-- Заменить на реальный адрес перед публикацией -->
+          <li><a href="mailto:info@hrhub.by">info@hrhub.by</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> hrhub.by. Все права защищены.</span>
+      <span>При работе с персональными данными соблюдаем законодательство Республики Беларусь.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- Меню: выпадающие списки и бургер ---------- */
+  const header = $('.site-header');
+  const burger = $('#burger');
+  const navWrap = $('#siteNav');
+  const items = $$('.nav-item.has-menu');
+  const desktop = window.matchMedia('(min-width:1041px)');
+  const canHover = () => desktop.matches && window.matchMedia('(hover:hover)').matches;
+
+  const setItem = (item, open) => {
+    item.classList.toggle('open', open);
+    $('.nav-link', item).setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = except => items.forEach(i => { if (i !== except) setItem(i, false); });
+  const setMenu = open => {
+    navWrap.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (!open) closeAll();
+  };
+
+  items.forEach(item => {
+    let timer;
+    $('.nav-link', item).addEventListener('click', () => {
+      const open = canHover() ? true : !item.classList.contains('open');
+      closeAll(item);
+      setItem(item, open);
+    });
+    item.addEventListener('mouseenter', () => {
+      if (!canHover()) return;
+      clearTimeout(timer);
+      closeAll(item);
+      setItem(item, true);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!canHover()) return;
+      timer = setTimeout(() => setItem(item, false), 140);
+    });
+    item.addEventListener('focusout', e => {
+      if (canHover() && e.relatedTarget && !item.contains(e.relatedTarget)) setItem(item, false);
+    });
+  });
+
+  burger.addEventListener('click', () => setMenu(!navWrap.classList.contains('open')));
+  $$('a', navWrap).forEach(a => a.addEventListener('click', () => { closeAll(); setMenu(false); }));
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target)) { closeAll(); setMenu(false); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeAll(); setMenu(false); }
+  });
+  desktop.addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ---------- Подвал: текущий год ---------- */
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
